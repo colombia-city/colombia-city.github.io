@@ -14,6 +14,6 @@ y abre http://localhost:8000
 
 ## Créditos y licencias
 
-Usa datos de OpenStreetMap (ODbL), IDECA, Catastro Distrital y TransMilenio (CC BY 4.0), y modelos y datos adaptados de Bogotown, de Julián Núñez (MIT), entre otros. La lista completa está en [creditos.html](creditos.html).
+Usa datos de OpenStreetMap (ODbL), IDECA, Catastro Distrital y TransMilenio (CC BY 4.0), y modelos y datos adaptados de Bogotown, de Julián Núñez (MIT), y la ortoimagen 2025 de la Secretaría Distrital de Planeación, SIGLA S.A.S. e IDECA (CC BY 4.0), entre otros. La lista completa está en [creditos.html](creditos.html).
 
 Proyecto de aficionados, sin relación con TransMilenio ni con las marcas que aparecen en la ciudad.

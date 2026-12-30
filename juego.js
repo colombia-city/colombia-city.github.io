@@ -1,4 +1,5 @@
 // Juego: jugador, vehículos, tráfico, peatones, policía, encargos e interfaz.
+import {crearOrto} from './orto.js';
 import * as T from 'three';
 import * as M from './mundo.js';
 import {crearEfectos} from './efectos.js';
@@ -19,7 +20,7 @@ import {tablero,RUTAS,DEST,lugaresListos} from './letreros.js';
 import {cargarModelos,MODELOS,ficha,autoLejos,autoCerca,adorno,letrero,placas,casco,listos,personas,PROTA,AGENTE} from './modelos.js';
 const RED=M.RED,piso=M.piso,PASAJE=3550,{hash,clamp,mix,smooth,suelo,Geo,esquina,bogota,pueblos,chocar,U}=M,$=i=>document.getElementById(i),az=Math.random,PI=Math.PI;
 const movil=matchMedia('(pointer:coarse)').matches;
-const R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,movil?1.3:1.6));R.shadowMap.enabled=!movil;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,movil?1.3:1.6));R.shadowMap.enabled=!movil;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;const ORTO=crearOrto(R,movil);
 const E=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.4,70000);E.fog=new T.FogExp2('#b9cbd6',.000042);
 const sol=new T.DirectionalLight('#fff',3),cielo=new T.HemisphereLight('#cfe4f5','#5c6350',1.5);E.add(sol,sol.target,cielo);
 {const s=sol.shadow.camera;s.left=s.bottom=-95;s.right=s.top=95;s.near=10;s.far=700;sol.shadow.bias=-.0006;sol.shadow.normalBias=.06}
@@ -451,7 +452,7 @@ addEventListener('pagehide',()=>jugando&&guardar());document.addEventListener('v
 let t0=0,th=0,tt=0,len=0;function cuadro(t){requestAnimationFrame(cuadro);const real=(t-t0)/1000,dt=Math.min(.05,real);t0=t;tt+=dt;W.cable?.(tt);
   if(!pausa){paso(dt);camara(dt);th-=dt;if(th<0){th=.09;hud()}len+=((real>.036?1:-1)-len)*.01;if(len>.7){len=0;if(R.getPixelRatio()>.95){R.setPixelRatio(R.getPixelRatio()*.85);tam()}else if(cal!=='bajos'){calidad(cal==='altos'?'medios':'bajos');try{localStorage.altiCal=cal}catch{}}}}
   else if(!jugando){const a=2.05+Math.sin(tt*.07)*.22,p=bogota.xz(10,-46);cam.position.set(p[0]-26,suelo(...p)+23,p[1]+20);cam.lookAt(p[0]+Math.sin(a)*100,suelo(...p)+27,p[1]+Math.cos(a)*100)}
-  ambiente(pausa&&jugando?0:dt,jugando?J.x:0,jugando?J.z:0);if($('mapa').hidden)cal!=='bajos'&&post?(cal==='altos'&&U.moj.value>.03&&jugando?espejo.pinta((J.y??suelo(J.x,J.z))+.12,[W.pasto,...hE,hT,hM]):espejo.apagar(),post.pinta()):R.render(E,cam)}
+  ORTO.paso(J.x,J.z);ambiente(pausa&&jugando?0:dt,jugando?J.x:0,jugando?J.z:0);if($('mapa').hidden)cal!=='bajos'&&post?(cal==='altos'&&U.moj.value>.03&&jugando?espejo.pinta((J.y??suelo(J.x,J.z))+.12,[W.pasto,...hE,hT,hM]):espejo.apagar(),post.pinta()):R.render(E,cam)}
 CB=crearCombate({J,G,E,cam,gente,polis,autos,FX,chocar,suelo,movil,AC:()=>AC,sonar:()=>sonar,sonido,crimen,ganar,avisar,cop,gritar,guardar,patea(a,b){pit=clamp(pit-a,-.25,1.2);yaw+=b},pausa(v){pausa=v;if(v){document.exitPointerLock?.();TAC?.suelta()}else cv.focus()}});
 cargarPerros();cargarMov();
 setTimeout(async()=>{try{$('carga').textContent='Levantando los edificios…';if(RED.calleReal(J.x,J.z))await Promise.all(RED.pedirCuadros(J.x,J.z,700));ir(J.x,J.z);for(const c of autos)c.pinta(0);for(const p of gente)p.pinta(0);J.pinta(0);
