@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Colombia City</title>
+<meta name="claude:search" content="Colombia City es un juego 3D de mundo abierto ambientado en Cundinamarca, Colombia, a escala 1:1. Se camina, se manejan carros, motos y busetas, se hacen encargos y la policía persigue al jugador por estrellas. Gráficos 3D con reflejos, lluvia y luces nocturnas, y colores de tabla de buseta bogotana. Juego tipo sandbox urbano de crimen y conducción.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Archivo:wght@500;700&display=swap">
+<style>
+:root{--v:#0b4a3a;--a:#ffd021;--r:#dc2f26;--n:#10201b;--b:#fffbea;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#0b4a3a;color:var(--b);font:500 16px/1.4 Archivo,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+h1,h2,.t{font-family:'Lilita One',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 16px Archivo,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;padding:8px 18px;background:var(--a);color:var(--n)}button.s{background:var(--b)}button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Vista del juego"></canvas>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px;text-shadow:0 1px 3px #000a}
+#mini{position:absolute;left:14px;bottom:14px;width:200px;height:200px;border-radius:8px;border:4px solid var(--a);background:#24362f}
+#der{position:absolute;right:14px;top:14px;text-align:right}#plata{font-size:30px;color:var(--a)}#est{font-size:28px;letter-spacing:2px;height:32px;color:#fff6;text-shadow:none}#est b{color:var(--a);font-weight:400}#est.esc b{animation:p .5s infinite alternate}@keyframes p{to{opacity:.2}}
+#vida{width:150px;height:9px;background:#0008;margin:5px 0 0 auto;border-radius:3px;overflow:hidden}#vida i{display:block;height:100%;background:var(--r)}
+#lugar{position:absolute;left:230px;bottom:14px}#lugar .t{font-size:24px}#vel{font-size:34px;color:var(--a)}
+#mis{position:absolute;left:14px;top:14px;max-width:min(340px,52vw);background:var(--a);color:var(--n);padding:9px 14px;border-radius:6px;text-shadow:none}#mis .t{font-size:20px;color:var(--r)}#mg{background:#0b3a55;color:#fff;font-weight:700;margin:8px -14px -9px;padding:8px 14px;border-radius:0 0 5px 5px}
+#ayuda{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);background:var(--n);padding:7px 14px;border-radius:6px;text-align:center;text-shadow:none}
+body.pp:not(.tactil) #lugar{left:auto;right:18px;text-align:right}body.pp #vel{display:none}#voz{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);max-width:min(86vw,620px);padding:7px 14px;border-radius:6px;background:#0c1a17d9;color:#fffbe9;font-weight:600;font-size:17px;line-height:1.35;text-align:center}#voz[hidden]{display:none}#voz b{color:var(--a)}#aviso{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(92vw,700px);text-align:center;font-size:clamp(28px,5vw,46px);color:var(--a);text-shadow:0 3px 0 #0008}#aviso small{display:block;font:700 18px Archivo,sans-serif;color:var(--b)}
+.tactil #mg{margin:6px -10px -6px;padding:6px 10px}.tactil #mini{bottom:auto;top:134px;width:104px;height:104px}.tactil #lugar{left:50%;transform:translateX(-50%);bottom:8px;text-align:center}.tactil #lugar .t{font-size:16px}.tactil #vel{font-size:24px}.tactil #mis{font-size:14px;padding:6px 10px}
+</style>
+<div id="hud" hidden><div id="mis"><div class="t" id="mt"></div><div id="md"></div><div id="mg" hidden></div></div>
+<div id="der"><div class="t" id="plata"></div><div id="est" aria-label="Nivel de búsqueda"></div><div id="vida"><i></i></div><div id="hora"></div></div>
+<canvas id="mini" width="400" height="400"></canvas><div id="lugar"><div class="t" id="vel"></div><div class="t" id="calle"></div><div id="zona"></div></div>
+<div id="voz" hidden></div><div id="ayuda" hidden></div><div id="aviso" class="t" role="status"></div>
+<div id="tac" hidden></div></div>
+<style>
+#ini{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,4vw,52px);background:linear-gradient(0deg,#0b4a3aee 0 22%,#0b4a3a00 72%);overflow:auto}
+#tabla{background:var(--a);color:var(--r);display:inline-block;align-self:flex-start;padding:10px 24px 12px;border-radius:8px;border:5px solid var(--n)}#tabla h1{font-size:clamp(40px,8vw,84px);line-height:1}#tabla p{margin:2px 0 0;color:var(--n);font-weight:700}
+#ini .txt{max-width:62ch;margin:14px 0}#ini .bot{display:flex;gap:10px;flex-wrap:wrap}#jugar{font:400 24px 'Lilita One',Impact,sans-serif;padding:10px 34px;background:var(--r);color:#fff}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px;margin:16px 0 0;max-width:900px;font-size:15px}dl div{display:flex;gap:8px}dt{color:var(--a);font-weight:700;white-space:nowrap}dd{margin:0}.fuente{font-size:13px;margin:12px 0 0}
+</style>
+<section id="ini"><div id="tabla"><h1>Colombia City</h1><p>Bogotá · La Vega · Villeta · Girardot · Ubaté</p></div>
+<p class="txt" id="carga">Levantando Cundinamarca…</p>
+<div class="bot"><button id="jugar" disabled>Jugar</button><button id="nuevo" class="s" hidden>Empezar de cero</button><button id="gra" class="s">Gráficos</button><button id="cli" class="s">Clima</button><button id="vis" class="s">Vista</button><button id="son" class="s" aria-pressed="true">Sonido: sí</button></div>
+<dl id="teclas"><div><dt>WASD</dt><dd>moverse o manejar</dd></div><div><dt>Ratón</dt><dd>girar la cámara</dd></div><div><dt>E</dt><dd>subir, bajar, aceptar</dd></div><div><dt>F</dt><dd>golpear o pitar</dd></div><div><dt>Clic</dt><dd>disparar (derecho: apuntar)</dd></div><div><dt>Q, R</dt><dd>cambiar arma, recargar</dd></div><div><dt>Shift o doble W</dt><dd>correr</dd></div><div><dt>V</dt><dd>primera persona</dd></div><div><dt>Espacio</dt><dd>freno de mano</dd></div><div><dt>T</dt><dd>carreras en taxi</dd></div><div><dt>M</dt><dd>mapa y flotas</dd></div><div><dt>P</dt><dd>pausa</dd></div></dl>
+<p class="fuente">Bogotá: calles y parques © colaboradores de OpenStreetMap (ODbL); edificios, Catastro Distrital UAECD (CC BY 4.0); árboles, Jardín Botánico de Bogotá; celdas de edificios, parques y árboles adaptadas de <a href="https://github.com/juliannunezbarrero/bogotown" style="color:inherit">Bogotown</a>, de Julián Núñez (MIT); nombres de comercios y sitios, OpenStreetMap (ODbL); TransMilenio, datos abiertos vía MoviCol; relieve, proyecto MAPA_3D. Municipios: GeoNames (CC BY 4.0). Límite: Natural Earth. Personas: Microsoft Rocketbox (MIT). Edificios emblemáticos: Bogotown (MIT). Voces: Supertonic 3, generadas por computador. Vehículos: CC BY 4.0. <a href="./creditos.html" target="_blank" style="color:inherit">Autores y licencias</a>. Carreteras entre pueblos y edificios sin dato: aproximados.</p></section>
+<style>
+#mapa{position:fixed;inset:0;background:#234a3a;z-index:5}#mapc{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#mapc:active{cursor:grabbing}
+#mbar{z-index:2;position:absolute;left:14px;top:14px;width:min(370px,calc(100vw - 92px))}#mh{font-size:18px;color:var(--a);background:var(--n);padding:7px 14px;border-radius:8px 8px 0 0;display:inline-block}
+#mbus{width:100%;height:46px;border:3px solid var(--n);border-radius:0 8px 8px 8px;background:var(--b);color:var(--n);font:700 16px Archivo,system-ui,sans-serif;padding:0 14px;user-select:text;-webkit-user-select:text}#mbus::placeholder{color:#5d6a62;opacity:1}#mbus:focus{outline:3px solid var(--a)}
+#mres{background:var(--b);color:var(--n);border-radius:8px;margin-top:6px;overflow:hidden}#mres button{display:flex;flex-direction:column;width:100%;text-align:left;background:none;border-radius:0;padding:8px 14px;border-bottom:1px solid #d9d3bd}#mres button:hover,#mres button:focus{background:#ffe99a}#mres span{font-weight:500;font-size:14px;color:#4b5a52}#mres p{margin:0;padding:12px 14px}
+#mbot{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#mbot button{min-width:46px;padding:8px 12px;box-shadow:0 2px 0 #0006}#mbot .z{font-size:24px;line-height:1;padding:0;width:46px;height:46px}
+#mp{position:absolute;left:14px;bottom:14px;background:var(--a);color:var(--n);padding:14px 18px;border-radius:8px;border:4px solid var(--n);max-width:min(440px,calc(100vw - 28px))}#mp h2{font-size:26px;color:var(--r)}#mp div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#mp button{background:var(--n);color:var(--b)}
+#mesc{position:absolute;right:14px;bottom:14px;color:var(--b);font-weight:700;text-shadow:0 1px 3px #000;text-align:right;pointer-events:none}#mesc i{display:block;height:7px;border:2px solid var(--b);border-top:0;margin-left:auto}
+</style>
+<section id="mapa" hidden><canvas id="mapc" aria-label="Mapa de Cundinamarca"></canvas>
+<div id="mbar"><div id="mh" class="t"></div><input id="mbus" type="search" autocomplete="off" aria-label="Buscar en el mapa"><div id="mres" hidden></div></div>
+<div id="mbot"><button id="mc">Cerrar</button><button id="mmas" class="s z" aria-label="Acercar">+</button><button id="mmen" class="s z" aria-label="Alejar">−</button><button id="myo" class="s">Yo</button><button id="mbog" class="s">Bogotá</button><button id="mtod" class="s">Todo</button></div>
+<div id="mp" hidden><h2 id="mn"></h2><span id="mi"></span><div><button id="mgo">Llévame</button><button id="mfl"></button><button id="mq" hidden>Quitar ruta</button></div></div><div id="mesc"><i></i><span></span></div></section>
+<script>addEventListener('unhandledrejection',e=>fallo(e.reason));addEventListener('error',e=>fallo(e.error||e.message));function fallo(e){if(!document.getElementById('jugar').disabled)return;document.getElementById('carga').textContent='No se pudo cargar el juego. Recarga la página. ('+(e&&e.message||e||'sin detalle')+')'}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="./juego.js"></script>
+</body></html>
