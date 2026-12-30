@@ -2,7 +2,7 @@
 
 Juego 3D de mundo abierto en el navegador, ambientado en Bogotá y Cundinamarca a escala 1:1. Funciona en computador y celular.
 
-**Jugar:** https://xppbcwd6kf-svg.github.io/colombia-city/
+**Jugar:** https://colombia-city.github.io/
 
 ## Cómo correrlo en tu equipo
 
